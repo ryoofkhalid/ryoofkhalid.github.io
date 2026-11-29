@@ -1,1 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ryoof Khalid — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FAF6F2;
+    --bg-alt: #F3ECE5;
+    --surface: #FFFFFF;
+    --ink: #1C1A19;
+    --ink-soft: #57524E;
+    --ink-muted: #8C857F;
+    --accent: #7A233A;       /* deep burgundy */
+    --accent-soft: #F3E5E9;
+    --accent-hover: #5E192C;
+    --line: #E6DDD4;
+    --line-strong: #D4C7BA;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --radius: 14px;
+    --radius-lg: 22px;
+    --shadow-sm: 0 2px 10px rgba(28, 26, 25, 0.04);
+    --shadow-md: 0 14px 36px rgba(28, 26, 25, 0.07);
+    --shadow-lg: 0 24px 60px rgba(28, 26, 25, 0.14);
+  }
 
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ================= HEADER ================= */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 246, 242, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  header.scrolled {
+    border-bottom-color: var(--line);
+    box-shadow: 0 4px 20px rgba(28, 26, 25, 0.03);
+  }
+  .nav {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  .nav-links a {
+    position: relative;
+    padding: 6px 0;
+    transition: color .2s ease;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+  }
+  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+  .nav-cta {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background .2s ease, transform .15s ease;
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+  /* ================= HERO ================= */
+  .hero {
+    padding: 84px 0 76px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 48px;
+    align-items: end;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .dot-live {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(42px, 6.2vw, 72px);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    margin-bottom: 22px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .hero-sub {
+    max-width: 590px;
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 34px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .2s ease, transform .15s ease;
+  }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .btn-ghost:hover { border-color: var(--ink); background: #fff; }
+
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero-card-label {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .meta-k { color: var(--ink-muted); }
+  .meta-v { font-weight: 600; text-align: right; color: var(--ink); }
+
+  /* ================= SECTION HEADERS ================= */
+  section { padding: 84px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 42px;
+    flex-wrap: wrap;
+  }
+  .sec-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+  .sec-desc {
+    max-width: 440px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+
+  /* ================= ABOUT ================= */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .about-text p strong { color: var(--ink); font-weight: 600; }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .pillar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .pillar-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+  .pillar-sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .edu-badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .edu-card h3 {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .edu-uni {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .edu-courses-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--ink-muted);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .chip-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .chip {
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+
+  /* ================= SKILLS ================= */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+  .filter-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 500;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    transition: all .2s ease;
+  }
+  .filter-btn:hover { border-color: var(--ink-muted); color: var(--ink); }
+  .filter-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, opacity .25s ease;
+  }
+  .skill-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--line-strong);
+  }
+  .skill-card.dimmed {
+    opacity: 0.28;
+    transform: scale(0.985);
+  }
+  .skill-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .skill-card h3 {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .skill-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .skill-list li::before {
+    content: "";
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    opacity: .75;
+  }
+
+  /* ================= PROJECTS ================= */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--line-strong);
+  }
+  .proj-cover {
+    height: 168px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .cover-1 { background: linear-gradient(135deg, #F3E5E9 0%, #EFE6DC 100%); }
+  .cover-2 { background: linear-gradient(135deg, #EAE4DC 0%, #E3ECE8 100%); }
+  .cover-3 { background: linear-gradient(135deg, #EFE5DC 0%, #F4E9E6 100%); }
+
+  .proj-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .proj-cat {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.85);
+    color: var(--ink);
+  }
+  .proj-year {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .proj-cover-title {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .proj-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .proj-body h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .proj-body p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 18px;
+    flex: 1;
+  }
+  .proj-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .proj-tools span {
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+  }
+  .proj-btn {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .proj-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* ================= ACHIEVEMENTS ================= */
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .ach-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .ach-card.featured {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FBF3F5 100%);
+    border-color: #E3C6CE;
+  }
+  .ach-issuer {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 8px;
+  }
+  .ach-card h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .ach-card p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .ach-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  /* ================= CONTACT ================= */
+  .contact-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .contact-box h2 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.8vw, 42px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .contact-box p {
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    transition: border-color .2s ease;
+  }
+  .contact-item:hover { border-color: var(--line-strong); }
+  .contact-item-info {
+    min-width: 0;
+  }
+  .contact-label {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .contact-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    word-break: break-all;
+  }
+  .copy-btn {
+    padding: 7px 13px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    flex-shrink: 0;
+    transition: all .2s ease;
+  }
+  .copy-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .copy-btn.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  footer {
+    padding: 32px 0 44px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  /* ================= MODAL ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 26, 25, 0.55);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    max-width: 680px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    animation: pop .22s ease;
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+  }
+  .modal-close {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    font-size: 18px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { background: var(--ink); color: #fff; }
+  .modal-section { margin-bottom: 18px; }
+  .modal-section h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .modal-section p, .modal-section li {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .modal-section ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 960px) {
+    .hero-grid, .about-grid, .contact-box { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid, .ach-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .skills-grid, .pillars { grid-template-columns: 1fr; }
+    .contact-box { padding: 26px; }
+    .hero { padding: 56px 0 54px; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="siteHeader">
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-mark">R</span>
+        <span>Ryoof Khalid</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top">
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="dot-live"></span>
+            <span>Software Engineering &amp; HCI Student · Open to Internships</span>
+          </div>
+          <h1>Designing <em>human-centered</em> digital experiences backed by clean engineering.</h1>
+          <p class="hero-sub">
+            I’m <strong>Ryoof Khalid Althubaiti</strong>, a third-year Computer Science &amp; Software Engineering student specializing in <strong>Human-Computer Interaction (HCI)</strong>. I bridge user research, Figma prototyping, and software development to build intuitive interfaces.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">
+              <span>Explore Case Studies</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#contact" class="btn-ghost">Contact Information</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Quick Profile Summary">
+          <div class="hero-card-label">Profile Snapshot</div>
+          <div class="meta-list">
+            <div class="meta-row">
+              <span class="meta-k">University</span>
+              <span class="meta-v">Umm Al-Qura University</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Track</span>
+              <span class="meta-v">Software Eng. &amp; HCI</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Graduation</span>
+              <span class="meta-v">Class of 2028</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Core Focus</span>
+              <span class="meta-v">UX/UI · Research · Dev</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Languages</span>
+              <span class="meta-v">Arabic (Native) · English</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">01 — About</span>
+            <h2 class="sec-title">Where empathy meets structured systems.</h2>
+          </div>
+          <p class="sec-desc">Combining analytical software modeling with user-centered design to solve real problems clearly.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              My academic journey in <strong>Software Engineering and Human-Computer Interaction</strong> sits right at the intersection of how systems work under the hood and how people actually experience them on screen.
+            </p>
+            <p>
+              Whether I’m structuring requirements and UML diagrams, conducting usability evaluations, or prototyping mobile flows in <strong>Figma</strong>, I focus on clarity, accessibility, and practical execution.
+            </p>
+
+            <div class="pillars">
+              <div class="pillar">
+                <div class="pillar-title">UX Research &amp; Evaluation</div>
+                <div class="pillar-sub">User interviews, journey mapping, heuristic evaluation, and usability testing.</div>
+              </div>
+              <div class="pillar">
+                <div class="pillar-title">UI &amp; Interactive Prototyping</div>
+                <div class="pillar-sub">Wireframing, design systems, and clickable prototypes built in Figma.</div>
+              </div>
+              <div class="pillar">
+                <div class="pillar-title">Software Engineering</div>
+                <div class="pillar-sub">Requirements analysis, OOP in Java/Python, and front-end web foundations.</div>
+              </div>
+              <div class="pillar">
+                <div class="pillar-title">Data &amp; Business Modeling</div>
+                <div class="pillar-sub">Database design, Excel analytics, and structured problem solving.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-card">
+            <span class="edu-badge">2024 — 2028 (Expected)</span>
+            <h3>B.Sc. in Computer Science &amp; Software Engineering</h3>
+            <div class="edu-uni">Umm Al-Qura University · HCI Concentration</div>
+            <div class="edu-courses-label">Relevant Coursework</div>
+            <div class="chip-wrap">
+              <span class="chip">Human-Computer Interaction</span>
+              <span class="chip">Software Engineering</span>
+              <span class="chip">User Interface Design</span>
+              <span class="chip">Database Systems</span>
+              <span class="chip">Object-Oriented Programming</span>
+              <span class="chip">System Analysis &amp; Modeling</span>
+              <span class="chip">Data Analytics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">02 — Capabilities</span>
+            <h2 class="sec-title">Skills &amp; Toolset</h2>
+          </div>
+          <p class="sec-desc">Filter by discipline to inspect the tools and methods I use across design and engineering.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Skill categories">
+          <button class="filter-btn active" data-filter="all">All Disciplines</button>
+          <button class="filter-btn" data-filter="ux">UX &amp; Research</button>
+          <button class="filter-btn" data-filter="design">Design &amp; Visual</button>
+          <button class="filter-btn" data-filter="dev">Programming &amp; Web</button>
+          <button class="filter-btn" data-filter="data">Data &amp; Modeling</button>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card" data-cat="ux">
+            <div class="skill-tag">01 · UX</div>
+            <h3>User Experience</h3>
+            <ul class="skill-list">
+              <li>User Research &amp; Personas</li>
+              <li>Information Architecture</li>
+              <li>Wireframing &amp; User Flows</li>
+              <li>Usability Testing</li>
+              <li>Heuristic Evaluation</li>
+            </ul>
+          </div>
+
+          <div class="skill-card" data-cat="design">
+            <div class="skill-tag">02 · Design</div>
+            <h3>UI &amp; Digital Design</h3>
+            <ul class="skill-list">
+              <li>Figma (Auto Layout &amp; Prototypes)</li>
+              <li>Design Systems &amp; Components</li>
+              <li>Visual Hierarchy &amp; Typography</li>
+              <li>Responsive Mobile &amp; Web UI</li>
+              <li>Digital Media &amp; Presentation</li>
+            </ul>
+          </div>
+
+          <div class="skill-card" data-cat="dev">
+            <div class="skill-tag">03 · Engineering</div>
+            <h3>Development</h3>
+            <ul class="skill-list">
+              <li>Java (OOP &amp; Fundamentals)</li>
+              <li>Python</li>
+              <li>HTML5 &amp; CSS3</li>
+              <li>JavaScript (DOM &amp; UI Logic)</li>
+              <li>Git &amp; GitHub</li>
+            </ul>
+          </div>
+
+          <div class="skill-card" data-cat="data">
+            <div class="skill-tag">04 · Systems</div>
+            <h3>Data &amp; Modeling</h3>
+            <ul class="skill-list">
+              <li>UML &amp; Activity Diagrams</li>
+              <li>Database Design &amp; SQL</li>
+              <li>Microsoft Excel Analytics</li>
+              <li>Data Visualization</li>
+              <li>Requirements Documentation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">03 — Selected Work</span>
+            <h2 class="sec-title">Projects &amp; Case Studies</h2>
+          </div>
+          <p class="sec-desc">Click any project to inspect the problem, process, deliverables, and outcomes.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card">
+            <div class="proj-cover cover-1">
+              <div class="proj-top-row">
+                <span class="proj-cat">UX/UI · Mobile App</span>
+                <span class="proj-year">2026</span>
+              </div>
+              <div class="proj-cover-title">ARTIKA</div>
+            </div>
+            <div class="proj-body">
+              <h3>ARTIKA — End-to-End Mobile Application Design</h3>
+              <p>Designed a complete user-centered mobile experience from system modeling and user flows to interactive Figma prototypes.</p>
+              <div class="proj-tools">
+                <span>Figma</span>
+                <span>User Flows</span>
+                <span>Activity Diagrams</span>
+                <span>Prototyping</span>
+              </div>
+              <button class="proj-btn" data-project="artika">
+                <span>View Case Study</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <div class="proj-cover cover-2">
+              <div class="proj-top-row">
+                <span class="proj-cat">HCI Research</span>
+                <span class="proj-year">2026</span>
+              </div>
+              <div class="proj-cover-title">Auth &amp; Load</div>
+            </div>
+            <div class="proj-body">
+              <h3>Biometric vs. MFA Usability &amp; Cognitive Load Study</h3>
+              <p>Comparative HCI research evaluating user friction, perceived security, and cognitive load between biometric and multi-factor authentication.</p>
+              <div class="proj-tools">
+                <span>HCI Research</span>
+                <span>Usability Evaluation</span>
+                <span>Comparative Analysis</span>
+              </div>
+              <button class="proj-btn" data-project="hci">
+                <span>View Case Study</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <div class="proj-cover cover-3">
+              <div class="proj-top-row">
+                <span class="proj-cat">Digital Design</span>
+                <span class="proj-year">Graduation Project</span>
+              </div>
+              <div class="proj-cover-title">Digital Craft</div>
+            </div>
+            <div class="proj-body">
+              <h3>Digital Design Graduation Showcase</h3>
+              <p>Comprehensive visual identity and interactive digital design project combining typography, layout systems, and structured storytelling.</p>
+              <div class="proj-tools">
+                <span>Visual Identity</span>
+                <span>Layout Systems</span>
+                <span>Digital Media</span>
+              </div>
+              <button class="proj-btn" data-project="digital">
+                <span>View Case Study</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">04 — Recognition</span>
+            <h2 class="sec-title">Competitions &amp; Certifications</h2>
+          </div>
+          <p class="sec-desc">Selected milestones in national consulting competitions and technical training.</p>
+        </div>
+
+        <div class="ach-grid">
+          <div class="ach-card featured">
+            <div>
+              <div class="ach-issuer">Saudi Aramco · 2026</div>
+              <h3>Top 200 Teams — Aramco Consulting Competition</h3>
+              <p>Selected among the top 200 competing teams nationwide for structured business problem-solving, analytical modeling, and executive solution delivery.</p>
+            </div>
+            <div class="ach-foot">
+              <span>National Recognition</span>
+              <span>2026</span>
+            </div>
+          </div>
+
+          <div class="ach-card">
+            <div>
+              <div class="ach-issuer">Tuwaiq Academy · Satr Platform</div>
+              <h3>Java Programming Track (Java 101 – 103)</h3>
+              <p>Completed intensive hands-on coursework covering Java syntax, control structures, object-oriented programming principles, and problem solving.</p>
+            </div>
+            <div class="ach-foot">
+              <span>Verified Certificate</span>
+              <span>Programming</span>
+            </div>
+          </div>
+
+          <div class="ach-card">
+            <div>
+              <div class="ach-issuer">Academic Distinction</div>
+              <h3>Digital Design &amp; Technical Foundations</h3>
+              <p>Certified foundation in digital design principles, visual communication, and structured technical documentation across academic projects.</p>
+            </div>
+            <div class="ach-foot">
+              <span>Certificate</span>
+              <span>Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="sec-num">05 — Contact</span>
+            <h2>Let’s build thoughtful products together.</h2>
+            <p>
+              Available for UX/UI design internships, HCI research collaborations, hackathons, and front-end product projects. Click any detail to copy directly.
+            </p>
+            <a href="mailto:ryoofkhalid06@gmail.com" class="btn-primary">Send an Email →</a>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="contact-item-info">
+                <div class="contact-label">Personal Email</div>
+                <div class="contact-val">ryoofkhalid06@gmail.com</div>
+              </div>
+              <button class="copy-btn" data-copy="ryoofkhalid06@gmail.com">Copy</button>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-info">
+                <div class="contact-label">University Email</div>
+                <div class="contact-val">s446007294@uqu.edu.sa</div>
+              </div>
+              <button class="copy-btn" data-copy="s446007294@uqu.edu.sa">Copy</button>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-info">
+                <div class="contact-label">Phone / WhatsApp</div>
+                <div class="contact-val">+966 56 322 0421</div>
+              </div>
+              <button class="copy-btn" data-copy="+966563220421">Copy</button>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-info">
+                <div class="contact-label">LinkedIn</div>
+                <div class="contact-val">linkedin.com/in/ryoof-althubaiti</div>
+              </div>
+              <a class="copy-btn" href="https://www.linkedin.com/in/ryoof-althubaiti" target="_blank" rel="noopener">Open ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Ryoof Khalid Althubaiti · Crafted with clarity &amp; human-centered precision.
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="proj-cat" id="modalCat" style="background: var(--accent-soft); color: var(--accent); margin-bottom: 8px; display: inline-block;">Category</span>
+          <h3 id="modalTitle" style="font-family: var(--serif); font-size: 28px; line-height: 1.2;">Project Title</h3>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+<script>
+  // Sticky header border on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  // Skill filter buttons
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const skillCards = document.querySelectorAll('.skill-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      skillCards.forEach(card => {
+        if (filter === 'all' || card.dataset.cat === filter) {
+          card.classList.remove('dimmed');
+        } else {
+          card.classList.add('dimmed');
+        }
+      });
+    });
+  });
+
+  // Copy contact details
+  document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1600);
+      } catch (e) {
+        btn.textContent = 'Done';
+      }
+    });
+  });
+
+  // Case study modal data
+  const projectsData = {
+    artika: {
+      cat: 'UX/UI Design · Mobile App · 2026',
+      title: 'ARTIKA — End-to-End Mobile Application Design',
+      overview: 'A comprehensive mobile product design case study bridging software engineering modeling with human-centered interface design.',
+      problem: 'Users often face fragmented navigation and unclear task flows in service-oriented mobile applications, leading to drop-offs during onboarding and core actions.',
+      process: [
+        'Mapped end-to-end user journeys and system behavior using UML Activity Diagrams.',
+        'Defined clean information architecture and low-friction screen flows.',
+        'Designed reusable UI components, typography scales, and interactive screens in Figma.',
+        'Validated navigation clarity through iterative peer walkthroughs.'
+      ],
+      outcome: 'Delivered a cohesive, developer-ready Figma prototype paired with clear technical flow documentation.'
+    },
+    hci: {
+      cat: 'HCI Research · Usability Study · 2026',
+      title: 'Biometric vs. Multi-Factor Authentication (MFA) Usability Study',
+      overview: 'An academic Human-Computer Interaction study analyzing how authentication mechanisms affect user cognitive load, speed, and perceived trust.',
+      problem: 'Stronger security methods like traditional MFA frequently introduce friction and cognitive fatigue, causing users to bypass security habits.',
+      process: [
+        'Reviewed empirical HCI literature comparing biometric authentication with OTP/MFA workflows.',
+        'Evaluated task completion steps, error recovery, and mental effort across common login scenarios.',
+        'Synthesized design recommendations for balancing security assurance with effortless UX.'
+      ],
+      outcome: 'Produced a structured research paper outlining actionable UX guidelines for low-friction authentication interfaces.'
+    },
+    digital: {
+      cat: 'Digital Design · Graduation Showcase',
+      title: 'Digital Design Graduation Project',
+      overview: 'A capstone visual and digital design project demonstrating mastery of layout grids, visual storytelling, and digital production.',
+      problem: 'Translating abstract concepts into a cohesive, memorable visual identity that communicates clearly across digital formats.',
+      process: [
+        'Established a unified color palette, typographic hierarchy, and modular layout grid.',
+        'Created cohesive visual assets and presentation layouts.',
+        'Refined visual contrast and readability across screen sizes.'
+      ],
+      outcome: 'Completed with distinction as a foundational portfolio piece demonstrating visual craft and attention to detail.'
+    }
+  };
+
+  const modal = document.getElementById('projectModal');
+  const modalCat = document.getElementById('modalCat');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalContent = document.getElementById('modalContent');
+  const modalClose = document.getElementById('modalClose');
+
+  document.querySelectorAll('.proj-btn[data-project]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const data = projectsData[btn.dataset.project];
+      if (!data) return;
+      modalCat.textContent = data.cat;
+      modalTitle.textContent = data.title;
+      modalContent.innerHTML = `
+        <div class="modal-section">
+          <h4>Overview</h4>
+          <p>${data.overview}</p>
+        </div>
+        <div class="modal-section">
+          <h4>The Challenge</h4>
+          <p>${data.problem}</p>
+        </div>
+        <div class="modal-section">
+          <h4>Process &amp; Methods</h4>
+          <ul>${data.process.map(item => `<li>${item}</li>`).join('')}</ul>
+        </div>
+        <div class="modal-section" style="margin-bottom:0;">
+          <h4>Outcome</h4>
+          <p>${data.outcome}</p>
+        </div>
+      `;
+      modal.classList.add('open');
+    });
+  });
+
+  modalClose.addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') modal.classList.remove('open');
+  });
+</script>
+</body>
+</html>
